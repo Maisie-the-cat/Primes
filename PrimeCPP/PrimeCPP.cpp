@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// PrimeCPP.cpp : Dave's Garage Prime Sieve in C++
+// PrimeCPP.cpp : Dave's Garage Prime Sieve in C++ - No warranty for anything!
 // ---------------------------------------------------------------------------
 
 #include <chrono>
