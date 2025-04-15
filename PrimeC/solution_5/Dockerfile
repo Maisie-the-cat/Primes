@@ -1,13 +1,23 @@
-FROM ubuntu:20.04
+FROM alpine:3.21.3
 
-RUN apt-get update && apt-get -y install build-essential \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
+# Install necessary dependencies
+RUN apk add --no-cache build-base mimalloc2-dev clang openmp-dev bash && \
+    rm -rf /var/cache/apk/*
 
-WORKDIR /home/primes
+# Set mimalloc as the default memory allocator using LD_PRELOAD
+ENV LD_PRELOAD=/usr/lib/libmimalloc.so
 
-COPY *.sh *.c ./
+WORKDIR /home/sieve
 
-RUN ./compile.sh
+# Copy all shell scripts, C source, and header files
+COPY src/ ./src/
+COPY sieve ./sieve
 
-ENTRYPOINT [ "./run.sh" ]
+# Ensure the bin directory exists
+RUN mkdir -p bin dev/build && \
+    chmod +x ./sieve && \
+    sed -i 's/\r$//' ./sieve
+
+RUN ./sieve compileall
+
+ENTRYPOINT [ "./sieve" ]
