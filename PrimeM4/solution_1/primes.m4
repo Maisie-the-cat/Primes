@@ -49,11 +49,11 @@ dnl   clear_sieve()
 dnl   n = 3
 dnl   while n*n <= LIMIT:
 dnl     if s<n>:
-dnl       for k = n*n to LIMIT step n:
+dnl       for k = n*n to LIMIT step 2*n:
 dnl         delete s<k>
 dnl     n = n + 2
 define(`prime_sieve', `clear_sieve()_pso(3)')
-define(`_pso', `ifelse(eval($1 * $1 <= LIMIT), 1, `ifdef(`s$1', `_psi(eval($1 * $1), $1)')_pso(eval($1 + 2))')')
+define(`_pso', `ifelse(eval($1 * $1 <= LIMIT), 1, `ifdef(`s$1', `_psi(eval($1 * $1), eval(2 * $1))')_pso(eval($1 + 2))')')
 define(`_psi', `ifelse(eval($1 <= LIMIT), 1, `undefine(`s$1')_psi(eval($1 + $2), $2)')')
 
 dnl macro clear_sieve():
